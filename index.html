@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joelle Mahfoud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE professional, calm, precise: a senior engineer's portfolio read by hiring managers
+   IDEA a well-set engineering CV: fixed identity column, a scrolling record of work beside it
+   PICTURE contribution chart (merged PRs by repository) and a career timeline drawn to true scale
+   COLOUR white, near-black ink, one ultramarine accent, cool greys; night #0d0e14
+   TYPE Inter Tight 600 headings + Inter text
+   LAYOUT sticky identity column left, content right; one column with header on top under 900px */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e14);--ink:light-dark(#111318,#eceef4);--mute:light-dark(#5b6170,#9aa1b2);--line:light-dark(#e4e6eb,#252834);--soft:light-dark(#f5f6f8,#161821);--acc:light-dark(#1d2bd8,#8f99ff);--accs:light-dark(#e8eafd,#1d2140)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+.page{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(32px,5vw,88px);padding:0 max(5vw,16px)}
+aside{position:sticky;top:0;align-self:start;min-height:100svh;padding:clamp(40px,7vh,88px) 0 40px;display:flex;flex-direction:column}
+h1{font-size:clamp(38px,4.4vw,52px);font-weight:700}
+.title{font-family:"Inter Tight",sans-serif;font-size:20px;font-weight:500;margin:12px 0 0}
+.sum{color:var(--mute);margin:16px 0 0;max-width:38ch}
+.status{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-size:14px;font-weight:500;padding:6px 12px;border-radius:99px;background:var(--accs);color:var(--acc)}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.toc{list-style:none;padding:0;margin:40px 0 0}
+.toc a{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--mute);font-weight:500;font-size:15px;min-height:40px}
+.toc a::before{content:"";width:28px;height:1px;background:currentColor;transition:width .2s}
+.toc a:hover,.toc a.on{color:var(--ink)}
+.toc a.on::before{width:56px;background:var(--acc);height:2px}
+.soc{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:32px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;text-decoration:none;font:inherit;font-weight:500;font-size:15px;background:var(--bg);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.p:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn svg{width:18px;height:18px;fill:currentColor}
+main{padding:clamp(40px,7vh,88px) 0 0}
+section{padding-bottom:clamp(56px,8vw,96px)}
+h2{font-size:clamp(26px,2.6vw,32px);font-weight:600;margin-bottom:24px}
+.lead{font-size:18px;margin:0 0 14px;max-width:62ch}
+p{max-width:66ch}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line);margin-top:28px}
+.figs div{padding:18px 16px 18px 0}
+.figs div+div{padding-left:16px;border-left:1px solid var(--line)}
+.figs strong{display:block;font-family:"Inter Tight",sans-serif;font-size:clamp(30px,3.4vw,40px);font-weight:600;line-height:1;letter-spacing:-.03em}
+.figs span{display:block;font-size:14px;color:var(--mute);margin-top:6px;line-height:1.35}
+.chart{border:1px solid var(--line);border-radius:12px;padding:clamp(16px,2.5vw,24px)}
+.chart .hd{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin-bottom:14px}
+.chart .hd b{color:var(--ink);font-weight:600}
+.bar{display:grid;grid-template-columns:minmax(0,13.5em) minmax(0,1fr) 2.2em;gap:14px;align-items:center;padding:7px 0}
+.bar .l{font-size:14px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .l span{color:var(--mute);font-weight:400}
+.bar .t{height:12px;background:var(--soft);border-radius:3px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--ink);border-radius:3px;transform-origin:left;animation:grow .7s ease-out both}
+.bar:first-of-type .t i{background:var(--acc)}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;font-size:15px}
+@keyframes grow{from{transform:scaleX(0)}}
+.chart .ft{font-size:14px;color:var(--mute);margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.prs{list-style:none;margin:24px 0 0;padding:0}
+.prs li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.prs time{font-size:14px;color:var(--mute);white-space:nowrap;padding-top:1px}
+.prs a{font-weight:500;text-decoration:none;font-size:15px}
+.prs a:hover{color:var(--acc);text-decoration:underline}
+.prs .rp{display:block;font-size:13px;color:var(--mute)}
+.tl{border:1px solid var(--line);border-radius:12px;padding:clamp(16px,2.5vw,24px);margin-bottom:28px}
+.tl .ax{position:relative;height:20px;margin-left:calc(9.5em + 14px);font-size:13px;color:var(--mute)}
+.tl .ax span{position:absolute;transform:translateX(-50%)}
+.ln{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:14px;align-items:center;padding:5px 0}
+.ln .n{font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr{position:relative;height:14px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 12.5%)}
+.tr b{position:absolute;top:0;bottom:0;border-radius:3px;background:var(--ink);min-width:6px}
+.tr b.a{background:var(--acc)}
+.tr b.open{background:linear-gradient(90deg,var(--ink) 85%,transparent)}
+.tr b.a.open{background:linear-gradient(90deg,var(--acc) 85%,transparent)}
+.job{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:14px;padding:22px 0;border-top:1px solid var(--line)}
+.job .d{font-size:14px;color:var(--mute);padding-top:3px;line-height:1.4}
+.job h3{font-size:18px;font-weight:600}
+.job .co{color:var(--mute);margin:2px 0 8px;font-size:15px}
+.job ul{margin:0;padding-left:18px}
+.job li{margin:5px 0;max-width:62ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{font-size:13px;font-weight:500;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--mute);white-space:nowrap}
+.apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.app{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+.ic{width:44px;height:44px;border-radius:11px;background:var(--soft);border:1px solid var(--line);display:grid;place-items:center;font-family:"Inter Tight",sans-serif;font-weight:700;color:var(--acc)}
+.app h3{font-size:16px;font-weight:600}
+.app p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.app .k{font-size:12px;font-weight:600;color:var(--acc);margin-left:6px}
+.proj{display:grid;gap:16px}
+.card{display:block;border:1px solid var(--line);border-radius:12px;padding:22px;text-decoration:none;transition:border-color .15s,background .15s}
+.card:hover{border-color:var(--acc);background:var(--soft)}
+.card h3{font-size:19px;font-weight:600;display:flex;justify-content:space-between;gap:12px}
+.card h3 span{color:var(--acc);font-size:15px;font-weight:500;white-space:nowrap}
+.card p{margin:8px 0 0;color:var(--mute)}
+dl.sk{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:0 14px;margin:0}
+dl.sk dt,dl.sk dd{padding:12px 0;border-top:1px solid var(--line);margin:0}
+dl.sk dt{font-weight:600;font-size:15px}
+dl.sk dd{color:var(--mute);font-size:15px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.cols h3{font-size:16px;font-weight:600;margin-bottom:6px}
+.cols ul{list-style:none;margin:0;padding:0}
+.cols li{padding:10px 0;border-top:1px solid var(--line);font-size:15px;font-weight:500}
+.cols li span{display:block;font-weight:400;color:var(--mute);font-size:14px}
+.contact{background:var(--soft);border-radius:14px;padding:clamp(22px,4vw,36px)}
+.contact h2{margin-bottom:10px}
+.mail{font-family:"Inter Tight",sans-serif;font-size:clamp(20px,2.4vw,26px);font-weight:600;margin:0 0 18px;overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+footer{font-size:14px;color:var(--mute);padding:28px 0 48px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar .t i{animation:none}.toc a::before{transition:none}}
+@media(max-width:900px){.page{grid-template-columns:minmax(0,1fr);gap:0}aside{position:static;min-height:0;padding-bottom:8px}.toc{display:none}.soc{margin-top:0;padding-top:24px}main{padding-top:40px}.sum{max-width:60ch}}
+@media(max-width:600px){.figs{grid-template-columns:minmax(0,1fr)}.figs div,.figs div+div{padding:14px 0;border-left:0}.figs div+div{border-top:1px solid var(--line)}.bar{grid-template-columns:minmax(0,1fr) 2em;gap:4px 10px}.bar .l{grid-column:1/3}.bar .t{grid-row:2}.apps{grid-template-columns:minmax(0,1fr)}.job,dl.sk{grid-template-columns:minmax(0,1fr)}.job{gap:4px}dl.sk dd{border-top:0;padding-top:0}.cols{grid-template-columns:minmax(0,1fr)}.ln{grid-template-columns:6.5em minmax(0,1fr)}.tl .ax{margin-left:calc(6.5em + 14px)}.tl .ax span:nth-child(even){display:none}.prs li{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+</head>
+<body>
+<div class="page">
+<aside>
+  <h1>Joelle Mahfoud</h1>
+  <p class="title">Senior Software Engineer</p>
+  <p class="sum">Mobile, backend and integrations. I build Flutter and iOS apps, NestJS services and accounting integrations, and contribute to open-source compilers and developer tools.</p>
+  <span class="status">Open to senior full-stack, backend and AI roles</span>
+  <ul class="toc" id="toc">
+    <li><a href="#about">About</a></li>
+    <li><a href="#oss">Open source</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#apps">Apps</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="soc">
+    <a class="btn p" href="https://github.com/joellemd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5Z"/></svg>GitHub</a>
+    <a class="btn" href="https://www.linkedin.com/in/joelle-mahfoud"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 2H3.6A1.6 1.6 0 0 0 2 3.6v16.8A1.6 1.6 0 0 0 3.6 22h16.8a1.6 1.6 0 0 0 1.6-1.6V3.6A1.6 1.6 0 0 0 20.4 2ZM8 19H5V9.5h3V19ZM6.5 8.2a1.7 1.7 0 1 1 0-3.5 1.7 1.7 0 0 1 0 3.5ZM19 19h-3v-4.6c0-1.1 0-2.5-1.5-2.5S12.8 13 12.8 14.3V19h-3V9.5h2.9v1.3a3.2 3.2 0 0 1 2.9-1.6c3 0 3.6 2 3.6 4.6V19Z"/></svg>LinkedIn</a>
+    <a class="btn" href="https://apps.apple.com/us/developer/joelle-mahfoud/id1866256986">App Store</a>
+  </div>
+</aside>
+
+<main>
+  <section id="about">
+    <h2>About</h2>
+    <p class="lead">I'm a senior software engineer at Supy, based in Tripoli, Lebanon, with seven years of shipping production software.</p>
+    <p>I started in mobile with Flutter and iOS and grew into backend services, APIs and third-party integrations. At Supy I build NestJS services on AWS and GCP and lead our accounting integrations, including the Xero marketplace listing and integrations with QuickBooks, MYOB, Oracle NetSuite and AutoCount. Outside work I publish my own apps on the App Store and contribute to Babel, Flutter and Canonical's open-source projects, where I'm a member of Babel's triage team.</p>
+    <div class="figs">
+      <div><strong id="prTotal">31</strong><span>pull requests merged into open-source projects</span></div>
+      <div><strong>8</strong><span>apps designed, built and published solo</span></div>
+      <div><strong>7+</strong><span>years building mobile, backend and web products</span></div>
+    </div>
+  </section>
+
+  <section id="oss">
+    <h2>Open source</h2>
+    <div class="chart">
+      <div class="hd"><b>Merged pull requests by repository</b><span>2026, to 28 November</span></div>
+      <div id="bars"></div>
+      <p class="ft">Most of my work goes into Babel: correctness fixes in transforms, the code generator and TypeScript enum handling. I was invited to the Babel triage team in November 2026.</p>
+    </div>
+    <ul class="prs" id="prs"></ul>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="tl" aria-label="Career timeline">
+      <div class="ax" id="ax"></div>
+      <div id="lanes"></div>
+    </div>
+    <div id="jobs"></div>
+  </section>
+
+  <section id="apps">
+    <h2>Published apps</h2>
+    <p style="margin:-8px 0 18px;color:var(--mute)">Each one designed, built, released and maintained on my own.</p>
+    <div class="apps" id="appList"></div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="proj" id="projList"></div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <dl class="sk" id="sk"></dl>
+    <div class="cols" style="margin-top:40px">
+      <div><h3>Education</h3><ul>
+        <li>Master's, Computer and Information Systems<span>Lebanese University, 2023 to 2025</span></li>
+        <li>Bachelor's, IT Administration and Management<span>Lebanese American University, 2019 to 2022. Dean's Distinction List</span></li>
+      </ul></div>
+      <div><h3>Certificates and more</h3><ul>
+        <li>IBM Applied DevOps Engineering<span>IBM</span></li>
+        <li>Google IT Support<span>Google</span></li>
+        <li>Hackathon mentor, Geek Express<span>Tripoli, June 2026. Mentored two teams building AI apps</span></li>
+        <li>Languages<span>Arabic (native), English, French, Spanish (elementary)</span></li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact">
+      <h2>Get in touch</h2>
+      <p style="color:var(--mute);margin:0 0 14px">The quickest way to reach me is email.</p>
+      <p class="mail" id="mail">joelle.mahfoud@lau.edu</p>
+      <div class="row">
+        <button class="btn p" id="copy" type="button">Copy email</button>
+        <a class="btn" href="mailto:joelle.mahfoud@lau.edu">Send an email</a>
+        <a class="btn" href="https://www.linkedin.com/in/joelle-mahfoud">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+  <footer><span>Joelle Mahfoud, Tripoli, Lebanon</span><span>Updated November 2026</span></footer>
+</main>
+</div>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const $=id=>document.getElementById(id);
+
+const repos=[['babel','babel',17],['canonical','lxd-ui',4],['canonical','ubuntu-desktop-provision',3],['flutter','flutter',2],['canonical','multipass',2],['canonical','lxd',1],['ubuntu','app-center',1],['apache','shardingsphere',1]];
+const max=Math.max(...repos.map(r=>r[2]));
+$('prTotal').textContent=repos.reduce((a,r)=>a+r[2],0);
+$('bars').innerHTML=repos.map((r,i)=>`<div class="bar"><div class="l"><span>${esc(r[0])}/</span>${esc(r[1])}</div><div class="t"><i style="width:${r[2]/max*100}%;animation-delay:${i*60}ms"></i></div><div class="v">${r[2]}</div></div>`).join('');
+
+const prs=[
+ ['Fix ts enum negative and block merge','babel/babel','https://github.com/babel/babel/pull/18734','26 Nov'],
+ ['fix(ts): don\'t share enum values between nested enums with the same name','babel/babel','https://github.com/babel/babel/pull/18719','25 Nov'],
+ ['fix(layout): stop detail pages rebuilding on every resize frame','ubuntu/app-center','https://github.com/ubuntu/app-center/pull/2276','25 Nov'],
+ ['fix(block-scoping): don\'t add TDZ checks for loop head refs in the body','babel/babel','https://github.com/babel/babel/pull/18630','24 Nov'],
+ ['fix(storage): report each result in bucket and key bulk delete','canonical/lxd-ui','https://github.com/canonical/lxd-ui/pull/2466','23 Nov'],
+ ['[Linux] Hide libunwind symbols in libflutter_linux_gtk.so','flutter/flutter','https://github.com/flutter/flutter/pull/196451','20 Nov'],
+ ['[FGP] Add Flutter assets after AGP\'s asset merge so dotfiles are packaged','flutter/flutter','https://github.com/flutter/flutter/pull/196465','16 Nov'],
+ ['Support parsing Doris BITOR, ARRAY_LAST, bitmap_to_string and MAX…OVER','apache/shardingsphere','https://github.com/apache/shardingsphere/pull/39519','27 Aug']
+];
+$('prs').innerHTML=prs.map(p=>`<li><time>${esc(p[3])} 2026</time><div><a href="${esc(p[2])}">${esc(p[0])}</a><span class="rp">${esc(p[1])}</span></div></li>`).join('');
+
+const T0=2019,T1=2027,pos=(y,m)=>(y+(m-1)/12-T0)/(T1-T0)*100,NOW=[2026,12];
+$('ax').innerHTML=Array.from({length:T1-T0},(_,i)=>`<span style="left:${pos(T0+i,7)}%">${"'"+String(T0+i).slice(2)}</span>`).join('');
+const jobs=[
+ {n:'Supy',r:'Senior Software Engineer',l:'Dubai, remote',s:[2022,5],e:null,d:'May 2022 to now',a:1,b:['Progressed from mobile to backend to full-stack engineering across the whole development lifecycle.','Build backend services in NestJS and TypeScript on AWS and GCP, with PostgreSQL, MongoDB and Redis, alongside Angular and Flutter clients.','Lead accounting integrations: helped put Supy on the Xero marketplace and integrated it with QuickBooks, MYOB, Oracle NetSuite and AutoCount.','Design REST APIs, authentication and database integrations; contribute to architecture discussions, code review and performance work.'],t:['NestJS','TypeScript','AWS','GCP','PostgreSQL','MongoDB','Redis','Angular','Flutter']},
+ {n:'Supy',r:'Flutter Engineer',l:'Dubai, remote',s:[2021,8],e:[2022,5],d:'Aug 2021 to May 2022',a:1,b:['Joined as a mobile engineer building the company\'s production Flutter apps, with a focus on performance and user experience.'],t:['Flutter','Dart']},
+ {n:'Compuvision',r:'Mobile and Web Developer',l:'Batroun, Lebanon',s:[2021,4],e:[2021,8],d:'Apr to Aug 2021',b:['Built and maintained Flutter apps for Android and iOS from a shared codebase, integrating Firebase, push notifications, authentication and REST APIs.'],t:['Flutter','Firebase']},
+ {n:'Freelance',r:'Full-Stack Engineer',l:'Independent',s:[2019,3],e:null,d:'Mar 2019 to now',b:['Design, build and deploy cross-platform mobile apps for clients, from concept to production.','Built and customised Point of Sale systems with inventory management, sales reporting and receipt generation.','Integrate payment gateways, authentication, push notifications, maps, analytics and cloud backends.'],t:['Flutter','iOS','POS']},
+ {n:'Let\'sGrant',r:'Back-End Developer',l:'Lebanon',s:[2019,5],e:[2020,1],d:'May 2019 to Jan 2020',b:['Developed backend services and REST APIs for web and mobile apps; designed and tuned database schemas; implemented auth and business logic.'],t:['REST APIs','SQL']}
+];
+$('lanes').innerHTML=jobs.map(j=>{const a=pos(...j.s),b=pos(...(j.e||NOW));return `<div class="ln"><div class="n" title="${esc(j.r)}">${esc(j.n)}</div><div class="tr"><b class="${j.a?'a':''}${j.e?'':' open'}" style="left:${a}%;width:${b-a}%"></b></div></div>`}).join('');
+$('jobs').innerHTML=jobs.map(j=>`<div class="job"><div class="d">${esc(j.d)}</div><div><h3>${esc(j.r)}</h3><p class="co">${esc(j.n)}, ${esc(j.l)}</p><ul>${j.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="chips">${j.t.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div></div></div>`).join('');
+
+const apps=[
+ ['Fawateer','Finance','Sales and inventory management.'],
+ ['Debtrix','Finance','Tracks money owed to you.'],
+ ['My Gold Worth','Finance','Values gold and silver holdings at live market prices.'],
+ ['Baby Sensory','Kids','Interactive sensory games for babies.'],
+ ['Little Wooden Puzzles','Kids','Sensory, educational puzzles for toddlers.'],
+ ['Sunpatch Farm','Game','A cosy pixel farm and market game, built in Unity.'],
+ ['GIA Test','Education','Assessment practice and prep.'],
+ ['PacePlay','watchOS','An Apple Watch app.']
+];
+$('appList').innerHTML=apps.map(a=>`<div class="app"><div class="ic" aria-hidden="true">${esc(a[0][0])}</div><div><h3>${esc(a[0])}<span class="k">${esc(a[1])}</span></h3><p>${esc(a[2])}</p></div></div>`).join('');
+
+const proj=[
+ ['Dustpan','https://github.com/joellemd/Dustpan','Open-source macOS storage cleaner. Clears temp files and old app builds, flags apps unused for a set number of days, and lists installed SDK and Homebrew versions with an option to remove the extras.',['Swift','macOS','Open source']],
+ ['Resume Builder for Claude','https://github.com/joellemd/resume-builder','Claude connector (MCP bundle) that builds a tailored resume from a LinkedIn PDF export and GitHub data, including merged open-source PRs, and renders it to Word and PDF.',['JavaScript','MCP','Claude']]
+];
+$('projList').innerHTML=proj.map(p=>`<a class="card" href="${esc(p[1])}"><h3>${esc(p[0])}<span>GitHub ↗</span></h3><p>${esc(p[2])}</p><div class="chips">${p[3].map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div></a>`).join('');
+
+const sk=[
+ ['Languages','TypeScript, JavaScript, Dart, Swift, SQL'],
+ ['Backend','NestJS, Node.js, REST APIs, TypeORM, DDD, Clean Architecture'],
+ ['Data','PostgreSQL, MySQL, MongoDB, Redis'],
+ ['Cloud','AWS, GCP'],
+ ['Frontend','React, Angular, Redux, MUI, Bootstrap'],
+ ['Mobile','Flutter, iOS, watchOS, App Store releases'],
+ ['Integrations','Xero, QuickBooks, MYOB, Oracle NetSuite, AutoCount, Odoo, payment gateways, Firebase'],
+ ['AI','Claude, MCP servers, Claude Skills, RAG pipelines, vector databases, agentic AI']
+];
+$('sk').innerHTML=sk.map(s=>`<dt>${esc(s[0])}</dt><dd>${esc(s[1])}</dd>`).join('');
+
+const links=[...document.querySelectorAll('#toc a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const spy=()=>{let cur=0;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<window.innerHeight*0.35)cur=i});links.forEach((a,i)=>a.classList.toggle('on',i===cur))};
+addEventListener('scroll',spy,{passive:true});spy();
+
+const btn=$('copy');
+btn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('mail').textContent);btn.textContent='Copied'}catch(e){btn.textContent='Select the address above'}setTimeout(()=>{btn.textContent='Copy email'},2000)});
+}
+</script>
+</body>
+</html>

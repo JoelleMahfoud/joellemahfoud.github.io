@@ -8,12 +8,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE professional, calm, precise: a senior engineer's portfolio read by hiring managers
-   IDEA a well-set engineering CV: fixed identity column, a scrolling record of work beside it
-   PICTURE contribution chart (merged PRs by repository) and a career timeline drawn to true scale
-   COLOUR white, near-black ink, one ultramarine accent, cool greys; night #0d0e14
-   TYPE Inter Tight 600 headings + Inter text
-   LAYOUT sticky identity column left, content right; one column with header on top under 900px */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e14);--ink:light-dark(#111318,#eceef4);--mute:light-dark(#5b6170,#9aa1b2);--line:light-dark(#e4e6eb,#252834);--soft:light-dark(#f5f6f8,#161821);--acc:light-dark(#1d2bd8,#8f99ff);--accs:light-dark(#e8eafd,#1d2140)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -147,7 +141,7 @@ footer{font-size:14px;color:var(--mute);padding:28px 0 48px;border-top:1px solid
     <p class="lead">I'm a senior software engineer at Supy, based in Tripoli, Lebanon, with seven years of shipping production software.</p>
     <p>I started in mobile with Flutter and iOS and grew into backend services, APIs and third-party integrations. At Supy I build NestJS services on AWS and GCP and lead our accounting integrations, including the Xero marketplace listing and integrations with QuickBooks, MYOB, Oracle NetSuite and AutoCount. Outside work I publish my own apps on the App Store and contribute to Babel, Flutter and Canonical's open-source projects, where I'm a member of Babel's triage team.</p>
     <div class="figs">
-      <div><strong id="prTotal">39</strong><span>pull requests merged into open-source projects</span></div>
+      <div><strong id="prTotal">40</strong><span>pull requests merged into open-source projects</span></div>
       <div><strong>8</strong><span>apps designed, built and published solo</span></div>
       <div><strong>7+</strong><span>years building mobile, backend and web products</span></div>
     </div>
@@ -156,7 +150,7 @@ footer{font-size:14px;color:var(--mute);padding:28px 0 48px;border-top:1px solid
   <section id="oss">
     <h2>Open source</h2>
     <div class="chart">
-      <div class="hd"><b>Merged pull requests by repository</b><span>2026, to 2 December</span></div>
+      <div class="hd"><b>Merged pull requests by repository</b><span>2026, to 3 December</span></div>
       <div id="bars"></div>
       <p class="ft">Most of my work goes into Babel: correctness fixes in transforms, traversal scoping, the regenerator, the code generator and TypeScript enums. Recent Flutter work covers the Linux embedder and the Impeller renderer. I was invited to the Babel triage team in November 2026.</p>
     </div>
@@ -221,12 +215,13 @@ footer{font-size:14px;color:var(--mute);padding:28px 0 48px;border-top:1px solid
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const $=id=>document.getElementById(id);
 
-const repos=[['babel','babel',20],['flutter','flutter',4],['canonical','lxd-ui',4],['canonical','ubuntu-desktop-provision',3],['canonical','multipass',2],['ubuntu','yaru.dart',2],['canonical','lxd',1],['ubuntu','app-center',1],['apache','shardingsphere',1],['mathiasbynens','regexpu-core',1]];
+const repos=[['babel','babel',20],['flutter','flutter',4],['canonical','lxd-ui',4],['canonical','ubuntu-desktop-provision',4],['canonical','multipass',2],['ubuntu','yaru.dart',2],['canonical','lxd',1],['ubuntu','app-center',1],['apache','shardingsphere',1],['mathiasbynens','regexpu-core',1]];
 const max=Math.max(...repos.map(r=>r[2]));
 $('prTotal').textContent=repos.reduce((a,r)=>a+r[2],0);
 $('bars').innerHTML=repos.map((r,i)=>`<div class="bar"><div class="l"><span>${esc(r[0])}/</span>${esc(r[1])}</div><div class="t"><i style="width:${r[2]/max*100}%;animation-delay:${i*60}ms"></i></div><div class="v">${r[2]}</div></div>`).join('');
 
 const prs=[
+ ['refactor(install): migrated the Try or Install page to the Riverpod','canonical/ubuntu-desktop-provision','https://github.com/canonical/ubuntu-desktop-provision/pull/1598','3 Dec'],
  ['[Linux] Don\'t load a cursor with an empty name at startup','flutter/flutter','https://github.com/flutter/flutter/pull/197005','2 Dec'],
  ['fix(traverse): capture this/arguments/new.target of arrows in parameter lists','babel/babel','https://github.com/babel/babel/pull/18769','1 Dec'],
  ['[Impeller] Fix blurred paths with advanced blend modes being clipped under a transform','flutter/flutter','https://github.com/flutter/flutter/pull/197570','1 Dec'],
@@ -235,8 +230,7 @@ const prs=[
  ['fix(regenerator): evaluate member object and key before yield','babel/babel','https://github.com/babel/babel/pull/18717','30 Nov'],
  ['fix(traverse): use the class this for arrows in static fields and blocks','babel/babel','https://github.com/babel/babel/pull/18759','30 Nov'],
  ['Respect the i modifier for \\w, \\W, \\b and \\B with the u/v flag','mathiasbynens/regexpu-core','https://github.com/mathiasbynens/regexpu-core/pull/127','29 Nov'],
- ['Fix ts enum negative and block merge','babel/babel','https://github.com/babel/babel/pull/18734','26 Nov'],
- ['fix(layout): stop detail pages rebuilding on every resize frame','ubuntu/app-center','https://github.com/ubuntu/app-center/pull/2276','25 Nov']
+ ['Fix ts enum negative and block merge','babel/babel','https://github.com/babel/babel/pull/18734','26 Nov']
 ];
 $('prs').innerHTML=prs.map(p=>`<li><time>${esc(p[3])} 2026</time><div><a href="${esc(p[2])}">${esc(p[0])}</a><span class="rp">${esc(p[1])}</span></div></li>`).join('');
 

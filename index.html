@@ -141,7 +141,7 @@ footer{font-size:14px;color:var(--mute);padding:28px 0 48px;border-top:1px solid
     <p class="lead">I'm a senior software engineer at Supy, based in Tripoli, Lebanon, with seven years of shipping production software.</p>
     <p>I started in mobile with Flutter and iOS and grew into backend services, APIs and third-party integrations. At Supy I build NestJS services on AWS and GCP and lead our accounting integrations, including the Xero marketplace listing and integrations with QuickBooks, MYOB, Oracle NetSuite and AutoCount. Outside work I publish my own apps on the App Store and contribute to Babel, Flutter and Canonical's open-source projects, where I'm a member of Babel's triage team.</p>
     <div class="figs">
-      <div><strong id="prTotal">43</strong><span>pull requests merged into open-source projects</span></div>
+      <div><strong id="prTotal">47</strong><span>pull requests merged into open-source projects</span></div>
       <div><strong>8</strong><span>apps designed, built and published solo</span></div>
       <div><strong>7+</strong><span>years building mobile, backend and web products</span></div>
     </div>
@@ -150,7 +150,7 @@ footer{font-size:14px;color:var(--mute);padding:28px 0 48px;border-top:1px solid
   <section id="oss">
     <h2>Open source</h2>
     <div class="chart">
-      <div class="hd"><b>Merged pull requests by repository</b><span>2026, to 9 December</span></div>
+      <div class="hd"><b>Merged pull requests by repository</b><span>2026, to 11 December</span></div>
       <div id="bars"></div>
       <p class="ft">Most of my work goes into Babel: correctness fixes in transforms, traversal scoping, the regenerator, the code generator and TypeScript enums. Recent Flutter work covers the Linux embedder and the Impeller renderer. I was invited to the Babel triage team in November 2026.</p>
     </div>
@@ -215,21 +215,22 @@ footer{font-size:14px;color:var(--mute);padding:28px 0 48px;border-top:1px solid
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const $=id=>document.getElementById(id);
 
-const repos=[['babel','babel',22],['flutter','flutter',5],['canonical','lxd-ui',4],['canonical','ubuntu-desktop-provision',4],['canonical','multipass',2],['ubuntu','yaru.dart',2],['canonical','lxd',1],['ubuntu','app-center',1],['apache','shardingsphere',1],['mathiasbynens','regexpu-core',1]];
+const repos=[['babel','babel',23],['flutter','flutter',6],['canonical','lxd-ui',4],['canonical','ubuntu-desktop-provision',4],['canonical','multipass',2],['ubuntu','yaru.dart',2],['canonical','standup-timer',2],['canonical','lxd',1],['ubuntu','app-center',1],['apache','shardingsphere',1],['mathiasbynens','regexpu-core',1]];
 const max=Math.max(...repos.map(r=>r[2]));
 $('prTotal').textContent=repos.reduce((a,r)=>a+r[2],0);
 $('bars').innerHTML=repos.map((r,i)=>`<div class="bar"><div class="l"><span>${esc(r[0])}/</span>${esc(r[1])}</div><div class="t"><i style="width:${r[2]/max*100}%;animation-delay:${i*60}ms"></i></div><div class="v">${r[2]}</div></div>`).join('');
 
 const prs=[
+ ['[Impeller] Wait for the GL blit before sampling SurfaceTexture on Vulkan','flutter/flutter','https://github.com/flutter/flutter/pull/197802','11 Dec'],
+ ['fix(transform-typescript): don\'t inline declare const enum','babel/babel','https://github.com/babel/babel/pull/18894','10 Dec'],
+ ['fix: whole-tree rebuild every second','canonical/standup-timer','https://github.com/canonical/standup-timer/pull/74','9 Dec'],
+ ['perf: use MediaQuery.sizeOf in place of MediaQuery.of(context).size','canonical/standup-timer','https://github.com/canonical/standup-timer/pull/73','9 Dec'],
  ['[Impeller] Round SurfaceTexture trampoline size to avoid reallocation','flutter/flutter','https://github.com/flutter/flutter/pull/197801','9 Dec'],
  ['fix(transform-typescript): resolve merged const enum members','babel/babel','https://github.com/babel/babel/pull/18853','9 Dec'],
  ['fix(transform-spread): don\'t skip the helper for arrays that may have holes','babel/babel','https://github.com/babel/babel/pull/18826','8 Dec'],
  ['refactor(install): migrated the Try or Install page to the Riverpod','canonical/ubuntu-desktop-provision','https://github.com/canonical/ubuntu-desktop-provision/pull/1598','3 Dec'],
  ['[Linux] Don\'t load a cursor with an empty name at startup','flutter/flutter','https://github.com/flutter/flutter/pull/197005','2 Dec'],
- ['fix(traverse): capture this/arguments/new.target of arrows in parameter lists','babel/babel','https://github.com/babel/babel/pull/18769','1 Dec'],
- ['[Impeller] Fix blurred paths with advanced blend modes being clipped under a transform','flutter/flutter','https://github.com/flutter/flutter/pull/197570','1 Dec'],
- ['fix(YaruAutocomplete): align default options list to the field start in RTL','ubuntu/yaru.dart','https://github.com/ubuntu/yaru.dart/pull/1119','1 Dec'],
- ['fix(YaruAutocomplete): keep default options width in sync with the field','ubuntu/yaru.dart','https://github.com/ubuntu/yaru.dart/pull/1118','1 Dec']
+ ['fix(traverse): capture this/arguments/new.target of arrows in parameter lists','babel/babel','https://github.com/babel/babel/pull/18769','1 Dec']
 ];
 $('prs').innerHTML=prs.map(p=>`<li><time>${esc(p[3])} 2026</time><div><a href="${esc(p[2])}">${esc(p[0])}</a><span class="rp">${esc(p[1])}</span></div></li>`).join('');
 
